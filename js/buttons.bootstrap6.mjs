@@ -2,7 +2,7 @@
  * Copyright (c) SpryMedia Ltd - datatables.net/license
  */
 
-import DataTable from 'datatables.net-bs6';
+import DataTable from 'datatables.net-bs';
 import Buttons from 'datatables.net-buttons';
 
 
@@ -15,10 +15,11 @@ util.object.assignDeep(DataTable.Buttons.defaults, {
 			className: 'dt-buttons btn-group flex-wrap'
 		},
 		button: {
-			className: 'btn btn-secondary',
+			className: 'btn btn-outline theme-secondary',
 			active: 'active',
-			dropHtml: '',
-			dropClass: 'dropdown-toggle'
+			// https://github.com/twbs/bootstrap/issues/43646 either need the icons file, or to add the svg here
+			dropHtml: '<svg class="bi" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708zm0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708z"></path></svg>',
+			dropClass: ''
 		},
 		collection: {
 			container: {
@@ -26,7 +27,7 @@ util.object.assignDeep(DataTable.Buttons.defaults, {
 				className: 'dt-button-collection',
 				content: {
 					tag: 'ul',
-					className: 'dropdown-menu show'
+					className: 'menu show'
 				}
 			},
 			closeButton: false,
@@ -37,7 +38,7 @@ util.object.assignDeep(DataTable.Buttons.defaults, {
 				disabled: '',
 				liner: {
 					tag: 'a',
-					className: 'dropdown-item',
+					className: 'menu-item',
 					disabled: 'disabled',
 				},
 				spacer: {
@@ -49,13 +50,13 @@ util.object.assignDeep(DataTable.Buttons.defaults, {
 		split: {
 			action: {
 				tag: 'a',
-				className: 'btn btn-secondary dt-button-split-drop-button',
+				className: 'btn btn-outline theme-secondary dt-button-split-drop-button',
 				closeButton: false
 			},
 			dropdown: {
 				tag: 'button',
 				className:
-					'btn btn-secondary dt-button-split-drop dropdown-toggle-split',
+					'btn btn-outline theme-secondary dt-button-split-drop dropdown-toggle-split',
 				closeButton: false,
 				align: 'split-left',
 				splitAlignClass: 'dt-button-split-left'
@@ -65,13 +66,17 @@ util.object.assignDeep(DataTable.Buttons.defaults, {
 				className: 'dt-button-split btn-group',
 				closeButton: false
 			}
+		},
+		popover: {
+			closeClass: 'btn-close',
+			closeText: ''
 		}
 	},
-	buttonCreated: function (config, button, inCollection) {
-		return config.buttons && ! inCollection
-			? Dom.c('div').classAdd('btn-group a').append(button)
-			: button;
-	}
+	// buttonCreated: function (config, button, inCollection) {
+	// 	return config.buttons && ! inCollection
+	// 		? Dom.c('div').classAdd('btn-group a').append(button)
+	// 		: button;
+	// }
 });
 
 DataTable.ext.buttons.collection.rightAlignClassName = 'dropdown-menu-right';
